@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+
+  orders-container:
+    build:
+      context: .
+      dockerfile: Dockerfile.src
+    ports:
+      - "9999:8000"
+    depends_on:
+      - mongodb_container
+    networks:
+      - orders-network
+
+  mongodb_container:
+    image: bitnami/mongodb:latest
+    environment:
+      - ALLOW_EMPTY_PASSWORD=yes
+    ports:
+      - "27018:27017"
+    networks:
+      - orders-network
+    volumes:
+      - mongodb_data:/bitnami/mongodb
+
+volumes:
+  mongodb_data:
+
+networks:
+  orders-network:
+    driver: bridge
